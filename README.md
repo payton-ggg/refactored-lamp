@@ -23,6 +23,7 @@ A Next.js application that analyzes job descriptions and extracts structured ski
 ## Getting Started
 
 1. **Clone and Install**
+
    ```bash
    git clone <repository-url>
    cd test-job
@@ -30,6 +31,7 @@ A Next.js application that analyzes job descriptions and extracts structured ski
    ```
 
 2. **Environment Setup** (Optional)
+
    ```bash
    cp .env.example .env.local
    # Add your OpenAI API key to .env.local
@@ -37,6 +39,7 @@ A Next.js application that analyzes job descriptions and extracts structured ski
    ```
 
 3. **Run Development Server**
+
    ```bash
    npm run dev
    ```
@@ -78,11 +81,13 @@ A Next.js application that analyzes job descriptions and extracts structured ski
 ## Extraction Methods
 
 ### AI Extraction (Primary)
+
 - Uses OpenAI GPT-3.5-turbo for intelligent parsing
 - Automatic retry with fix prompt for invalid JSON
 - Requires `OPENAI_API_KEY` environment variable
 
 ### Fallback Extraction (Always Available)
+
 - Deterministic regex and keyword-based parsing
 - Works without any API keys
 - Comprehensive skill categorization dictionaries
@@ -91,9 +96,11 @@ A Next.js application that analyzes job descriptions and extracts structured ski
 ## API Endpoints
 
 ### POST /api/extract
+
 Analyzes job descriptions and returns structured skill matrices.
 
 **Request Body:**
+
 ```json
 {
   "jobDescription": "string"
@@ -101,6 +108,7 @@ Analyzes job descriptions and returns structured skill matrices.
 ```
 
 **Response:**
+
 ```json
 {
   "title": "Senior Full Stack Developer",
@@ -130,6 +138,7 @@ Analyzes job descriptions and returns structured skill matrices.
 ## Development
 
 ### Project Structure
+
 ```
 ├── app/
 │   ├── api/extract/route.ts    # API endpoint

@@ -88,23 +88,19 @@ export async function extractWithAI(
       throw new Error("No response from AI");
     }
 
-    // Try to parse the JSON
     let parsedResult;
     try {
-      // Clean the response - remove any markdown formatting
       content = content
         .replace(/```json\n?/g, "")
         .replace(/```\n?/g, "")
         .trim();
       parsedResult = JSON.parse(content);
 
-      // Validate with Zod schema
       const validatedResult = SkillMatrixSchema.parse(parsedResult);
       return validatedResult;
     } catch (parseError) {
       console.log("First attempt failed, retrying with fix prompt...");
 
-      // Second attempt with fix prompt
       const fixResponse = await openai.chat.completions.create({
         model: "gpt-3.5-turbo",
         messages: [
@@ -126,14 +122,12 @@ export async function extractWithAI(
         throw new Error("No response from AI on retry");
       }
 
-      // Clean and parse the fixed response
       const cleanedContent = fixedContent
         .replace(/```json\n?/g, "")
         .replace(/```\n?/g, "")
         .trim();
       const fixedResult = JSON.parse(cleanedContent);
 
-      // Validate with Zod schema
       const validatedResult = SkillMatrixSchema.parse(fixedResult);
       return validatedResult;
     }
